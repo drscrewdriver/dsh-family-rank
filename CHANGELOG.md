@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-01
+
+- 修正「仅产物声明」的误判：改用 `git ls-files` 区分**受版本控制的手工产物**（如 `dsh-preset-doctor` 直接维护的 `lib/client.js`）与**未受跟踪的陈旧残留**。前者不再告警。
+- `weights.json` 更正 `dsh-preset-doctor` 的说明并移除 `orphan` 标记。
+- 生态对账结果：9 家全部 `OK`，`--strict` 零告警（`dsh-manage-session` 与 `dsh-mcp-registry` 的 priority 已由缺省 0 对齐到兜底档 50）。
+
 ## 1.0.0 — 2026-12-01
 
 首个版本，把原本散在 `mine-dsh-plugins/_tools/family-rank.mjs` 的权重表独立成仓，作为家族节容器所有权的唯一真源。

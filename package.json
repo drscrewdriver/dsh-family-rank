@@ -1,6 +1,6 @@
 {
   "name": "dsh-family-rank",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Single source of truth for the dsh-family settings-section container ownership weights: rank, derived yield delay, and priority bucket.",
   "type": "module",
   "main": "./rank.mjs",
