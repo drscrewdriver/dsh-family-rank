@@ -92,8 +92,7 @@
       "since": "2026-09-30",
       "priority": 50,
       "role": "fallback",
-      "orphan": true,
-      "note": "src 已无 client 半身，仅 lib/client.js 陈旧产物仍注册并接管；待补回源码或从发布清单摘除"
+      "note": "client 半身直接维护在受版本控制的 lib/client.js（无 src/client），非陈旧产物"
     },
     {
       "pkg": "dsh-mcp-registry",

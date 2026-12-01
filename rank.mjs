@@ -15,6 +15,7 @@
 import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { dirname, join, resolve, sep } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { execFileSync } from 'node:child_process'
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 export const WEIGHTS_PATH = join(HERE, 'weights.json')
@@ -86,6 +87,16 @@ function scanRegistration(text) {
   return hits
 }
 
+/** 该文件是否被 git 跟踪（受版本控制 ⇒ 手工维护产物，而非陈旧构建残留）。 */
+function isGitTracked(repoDir, relPath) {
+  try {
+    execFileSync('git', ['-C', repoDir, 'ls-files', '--error-unmatch', '--', relPath.replaceAll('\\', '/')], { stdio: 'ignore' })
+    return true
+  } catch {
+    return false
+  }
+}
+
 /** 该仓声明的 rank 与延迟反推 rank（多声明处需自洽）。 */
 function scanRankDecls(repoDir) {
   const decls = []
@@ -149,8 +160,12 @@ export function check(root) {
       }
     }
     if (artifactOnly) {
-      warnings.push(`${p.pkg}: rank 仅由构建产物声明，源码已无（陈旧产物仍会接管）`)
-      row.artifactOnly = true
+      // 产物里有声明、src 里没有，有两种截然不同的情况，不能一律当成缺陷：
+      //  - 该文件受版本控制 ⇒ 它是被直接维护的手工产物（如 preset-doctor 的 lib/client.js）；
+      //  - 未受版本控制 ⇒ 是陈旧构建残留，源码已退出但产物仍在接管（真孤儿）。
+      const tracked = decls.some((d) => isGitTracked(dir, d.file))
+      if (tracked) row.artifactMaintained = true
+      else warnings.push(`${p.pkg}: rank 仅在未纳入版本控制的产物中声明 —— 源码已退出、陈旧产物仍会接管`)
     }
     rows.push(row)
   }
