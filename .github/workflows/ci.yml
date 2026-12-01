@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  self-check:
+    name: self-check (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: 结构不变量 + CLI 回退路径
+        run: npm test
+
+  reconcile:
+    name: reconcile participants
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 克隆全部参与者仓
+        run: node scripts/clone-participants.mjs "$RUNNER_TEMP/plugins"
+      - name: 对账（rank 硬失败；priority 漂移只提示）
+        run: node rank.mjs --check --root "$RUNNER_TEMP/plugins"
+      - name: 对账（严格模式，仅供参考，不阻塞）
+        continue-on-error: true
+        run: node rank.mjs --check --root "$RUNNER_TEMP/plugins" --strict

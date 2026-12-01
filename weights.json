@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "frozenAt": "2026-10-14",
+  "slot": {
+    "name": "settings.section",
+    "id": "dsh-family",
+    "order": 40,
+    "childKey": "dsh-family.tab"
+  },
+  "baseMs": 200,
+  "stepMs": 900,
+  "delayFormula": "baseMs + rank * stepMs",
+  "rule": "dsh-thinking-levels 钉 rank 0（家族节原始持有者）；其余参与者按各仓 git 首次提交日期定序，越新 rank 越大（越靠后兜底）。rank 全局唯一且连续覆盖 0..N-1。",
+  "notADerivation": "rank 不由 star / 周下载量派生。实测同量级插件之间该指标无信号（score 差 0.0003），用它定序等于让容器归属随流量抖动。",
+  "priorityBuckets": {
+    "0": "正牌 owner 档。宿主规则「同 cell 最低者渲染」——owner 上位应能自然遮蔽兜底行。",
+    "10": "副 owner 档（guard 类接管者）。",
+    "50": "兜底档。必须大于任何正牌 owner，owner 上位后本行被遮蔽。"
+  },
+  "participants": [
+    {
+      "pkg": "dsh-thinking-levels",
+      "repo": "drscrewdriver/dsh-thinking-levels",
+      "dir": "dsh-thinking-levels",
+      "rank": 0,
+      "since": "2026-08-18",
+      "priority": 0,
+      "role": "owner",
+      "note": "按用户指定钉顶；比 input-traffic 略新，不参与定序"
+    },
+    {
+      "pkg": "dsh-input-traffic",
+      "repo": "drscrewdriver/dsh-input-traffic",
+      "dir": "dsh-input-traffic",
+      "rank": 1,
+      "since": "2026-08-15",
+      "priority": 50,
+      "role": "fallback",
+      "note": "按日期本应最前，TL 钉顶后顺位第一"
+    },
+    {
+      "pkg": "dsh-session-guard",
+      "repo": "drscrewdriver/dsh-session-guard",
+      "dir": "dsh-session-guard",
+      "rank": 2,
+      "since": "2026-08-25",
+      "priority": 10,
+      "role": "deputy"
+    },
+    {
+      "pkg": "dsh-manage-session",
+      "repo": "drscrewdriver/dsh-manage-session",
+      "dir": "dsh-manage-session",
+      "rank": 3,
+      "since": "2026-09-16",
+      "priority": 50,
+      "role": "fallback",
+      "note": "旧称 dsh-session-steward（2026-11 改名）；仓内 priority 仍为缺省 0，待对齐到兜底档"
+    },
+    {
+      "pkg": "dsh-brief-sidebar",
+      "repo": "drscrewdriver/dsh-brief-sidebar",
+      "dir": "dsh-brief-sidebar",
+      "rank": 4,
+      "since": "2026-09-18",
+      "priority": 50,
+      "role": "fallback"
+    },
+    {
+      "pkg": "dsh-browser-cdp",
+      "repo": "drscrewdriver/dsh-browser-cdp",
+      "dir": "dsh-browser-cdp",
+      "rank": 5,
+      "since": "2026-09-23",
+      "priority": 50,
+      "role": "fallback"
+    },
+    {
+      "pkg": "dsh-tidy-display",
+      "repo": "drscrewdriver/dsh-tidy-display",
+      "dir": "dsh-tidy-display",
+      "rank": 6,
+      "since": "2026-09-28",
+      "priority": 50,
+      "role": "fallback"
+    },
+    {
+      "pkg": "dsh-preset-doctor",
+      "repo": "drscrewdriver/dsh-preset-doctor",
+      "dir": "dsh-preset-doctor",
+      "rank": 7,
+      "since": "2026-09-30",
+      "priority": 50,
+      "role": "fallback",
+      "orphan": true,
+      "note": "src 已无 client 半身，仅 lib/client.js 陈旧产物仍注册并接管；待补回源码或从发布清单摘除"
+    },
+    {
+      "pkg": "dsh-mcp-registry",
+      "repo": "drscrewdriver/dsh-mcp-registry",
+      "dir": "dsh-mcp-registry",
+      "rank": 8,
+      "since": "2026-10-04",
+      "priority": 50,
+      "role": "fallback",
+      "note": "最新 ⇒ 最后兜底；仓内 priority 仍为缺省 0，待对齐到兜底档"
+    }
+  ],
+  "excluded": [
+    {
+      "pkg": "dsh-bash-terminal-ts",
+      "reason": "2026-10-14 起不再注册家族 tab，改留自己的顶级节"
+    },
+    {
+      "pkg": "dsh-free-search",
+      "reason": "用户已划出本轮工作范围"
+    }
+  ]
+}
