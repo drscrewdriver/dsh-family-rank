@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.2 (2026-12-13)
+
+**补宿主声明：engines.dsh = >=0.1.0-rc.2 <0.4.0-0。**
+
+- 本仓是 host 半的数据模块（会被装载），此前完全没有 engines.dsh。
+- 验证：package.json#engines.dsh 读回为 >=0.1.0-rc.2 <0.4.0-0。
+
 ## 1.0.1 — 2026-12-01
 
 - 修正「仅产物声明」的误判：改用 `git ls-files` 区分**受版本控制的手工产物**（如 `dsh-preset-doctor` 直接维护的 `lib/client.js`）与**未受跟踪的陈旧残留**。前者不再告警。
