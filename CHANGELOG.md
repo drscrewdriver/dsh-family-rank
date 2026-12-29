@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.3 (2026-12-29)
+
+**0.4.0-rc.1 认证闸声明面更新（`<0.5.0-0`）与首次 npm 发布。**
+
+- `engines.dsh` 上界从 `<0.4.0-0` 抬到 `<0.5.0-0`；无业务代码改动。
+- 补 `publishConfig`（registry=npmjs、access=public、tag=latest）：本包此前只有 git tag/GitHub Release，未上 npm；本次首次发布 1.0.3。
+
 ## 1.0.2 (2026-12-13)
 
 **补宿主声明：engines.dsh = >=0.1.0-rc.2 <0.4.0-0。**
